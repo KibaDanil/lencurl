@@ -4,12 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ЛКК</title>
-
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-
 <style>
 :root{
   --bg:#EEEAD7; --panel:#FFFFFF;
@@ -47,6 +45,7 @@ button.primary{
 button.primary:hover{box-shadow:0 8px 22px rgba(210,46,49,.4)}
 button.danger{background:var(--red);color:#fff;border-color:var(--red);box-shadow:none}
 button.danger:hover{background:var(--red2);border-color:var(--red2)}
+button.share{background:#fff;color:var(--ink);border:1px solid var(--line);width:100%;margin-top:10px}
 .menu-btn{
   display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
   text-align:left;margin:8px 0;padding:14px 16px;border-radius:var(--radius);
@@ -88,8 +87,19 @@ th{
 td.left,th.left{text-align:left}
 tbody tr:nth-child(even){background:#F7F4E8}
 tbody tr:hover{background:#EFEBD7}
-.schedule th,.schedule td{padding:7px 6px;font-size:13.5px;word-break:break-word;font-weight:700}
+
+/* Расписание и таблица: без горизонтального скролла */
+.fit-scroll{overflow-x:hidden}
+.fit-scroll table{table-layout:fixed;width:100%}
+.schedule th,.schedule td{padding:6px 5px;font-size:12.5px;word-break:break-word;font-weight:700}
 .schedule td{vertical-align:top}
+.schedule th:first-child,.schedule td:first-child{width:52px;white-space:nowrap}
+.schedule th{white-space:normal;font-size:12px}
+.tab-table th,.tab-table td{padding:6px 4px;font-size:13px;word-break:break-word;font-weight:700}
+.tab-table th{white-space:normal;font-size:12px}
+.tab-table td:first-child,.tab-table th:first-child{width:34px}
+.tab-table td.left,.tab-table th.left{white-space:normal;word-break:break-word}
+
 .match{
   background:#fff;border:1px solid var(--line);border-left:5px solid var(--ink);
   border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;padding:12px;
@@ -131,6 +141,10 @@ tbody tr:hover{background:#EFEBD7}
   .hero svg.house{width:150px;height:150px;right:-40px;top:-40px}
   h1{font-size:21px}h2{font-size:17px}
   th,td{font-size:13.5px;padding:7px 5px}
+  .schedule th,.schedule td{font-size:11px;padding:5px 3px}
+  .schedule th:first-child,.schedule td:first-child{width:38px}
+  .tab-table th,.tab-table td{font-size:11.5px;padding:5px 2px}
+  .tab-table td:first-child,.tab-table th:first-child{width:26px}
   .match-table input{width:34px;height:30px;font-size:13px}
   .topbar{top:4px}
 }
@@ -144,6 +158,7 @@ tbody tr:hover{background:#EFEBD7}
 <div class="wrap" id="app"></div>
 <script>
 const K="curling_v5";
+const SHARE_URL="https://kibadanil.github.io/lencurl/";
 const C={
  4:[["K1","Красный"],["K2","Синий"],["K3","Зеленый"],["K4","Желтый"]],
  6:[["K1","Красный"],["K2","Синий"],["K3","Зеленый"],["K4","Желтый"],["K5","Оранжевый"],["K6","Серый"]],
@@ -199,6 +214,19 @@ const render=()=>{
   tournament();
 };
 
+function shareLink(){
+  const url=SHARE_URL;
+  if(navigator.share){
+    navigator.share({title:"Керлинг — турнирная таблица",url}).catch(()=>{});
+    return;
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(()=>alert("Ссылка скопирована:\n"+url)).catch(()=>prompt("Скопируйте ссылку:",url));
+  }else{
+    prompt("Скопируйте ссылку:",url);
+  }
+}
+
 function home(){
   app.innerHTML=`
   <div class="hero">
@@ -211,9 +239,12 @@ function home(){
     <h1>Ленинградский Кёрлинг Клуб</h1>
     <p>Выберите формат, вводите очки по эндам — таблица обновится автоматически.</p>
     <button class="primary" id="s">Начать турнир</button>
+    <button class="share" id="sh">Поделиться</button>
     ${S.tournament?`<p style="margin:14px 0 0"><button id="c">Продолжить: ${esc(S.tournament.title)}</button></p>`:""}
   </div>`;
   s.onclick=()=>{S.screen="formats";save();render()};
+  const sh=document.getElementById("sh");
+  if(sh)sh.onclick=shareLink;
   const c=document.getElementById("c");
   if(c)c.onclick=()=>{S.screen="tournament";S.tab="schedule";save();render()};
 }
@@ -259,7 +290,7 @@ function tournament(){
 }
 
 function schedule(t){
-  let h=`<h2>Расписание соревнований</h2><div class="scroll"><table class="schedule"><thead><tr><th>Тур</th>`;
+  let h=`<h2>Расписание соревнований</h2><div class="scroll fit-scroll"><table class="schedule"><thead><tr><th>Тур</th>`;
   t.lanes.forEach(l=>h+=`<th>Дорожка ${l}</th>`);
   h+=`</tr></thead><tbody>`;
   t.schedule.forEach(r=>{
@@ -333,7 +364,7 @@ function playoff(t){
 function table(t){
   if(t.playoff){
     let h=`<h2>Группа A</h2>`+stTab(t,standings(t,t.groups.A))+`<h2>Группа B</h2>`+stTab(t,standings(t,t.groups.B));
-    if(t.playoff&&t.playoff.final)h+=`<h2>Плей-офф</h2><div class="scroll"><table><thead><tr><th class="left">Матч</th><th>Счёт</th></tr></thead><tbody>`+
+    if(t.playoff&&t.playoff.final)h+=`<h2>Плей-офф</h2><div class="scroll fit-scroll"><table class="tab-table"><thead><tr><th class="left">Матч</th><th>Счёт</th></tr></thead><tbody>`+
       t.playoff.final.map(m=>{const{a,b}=tot(m);return `<tr><td class="left">${esc(m.label)}</td><td>${esc(label(t,m.teamA))} ${a} — ${b} ${esc(label(t,m.teamB))}</td></tr>`}).join("")+`</tbody></table></div>`;
     return h;
   }
@@ -341,7 +372,7 @@ function table(t){
 }
 
 function stTab(t,arr){
-  let h=`<div class="scroll"><table><thead><tr><th>№</th><th class="left">Команда</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>Очки</th><th>Камни</th><th>Энды</th><th>Место</th></tr></thead><tbody>`;
+  let h=`<div class="scroll fit-scroll"><table class="tab-table"><thead><tr><th>№</th><th class="left">Команда</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>Очки</th><th>Камни</th><th>Энды</th><th>Место</th></tr></thead><tbody>`;
   arr.forEach(s=>{
     const cls=s.plc<=3?`place-${s.plc}`:"";
     const med=s.plc===1?"🥇":s.plc===2?"🥈":s.plc===3?"🥉":"";
