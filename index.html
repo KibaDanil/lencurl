@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ЛКК</title>
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<style>
+:root{
+  --bg:#EEEAD7; --panel:#FFFFFF;
+  --ink:#1A2D44; --ink2:#1A2D44; --ink3:#2A4A6A;
+  --red:#D22E31; --red2:#A82225;
+  --gold:#D4AF37; --silver:#C0C0C0; --bronze:#CD7F32;
+  --line:#B9B4A0; --muted:#4A5568;
+  --radius:14px;
+  --shadow:0 2px 6px rgba(26,45,68,.10),0 8px 24px rgba(26,45,68,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--ink);font-size:15px;line-height:1.45;min-height:100vh;
+  background:linear-gradient(180deg,#F5F2E4 0%,#E6E1CC 100%) fixed;
+}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:24px 0 10px;padding-left:12px;border-left:4px solid var(--red);font-weight:700}
+h3{font-size:16px;margin:16px 0 8px}
+p{color:var(--muted)}
+button{
+  font:inherit;font-weight:600;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer;
+  box-shadow:0 1px 3px rgba(26,45,68,.12);
+  transition:transform .15s,box-shadow .15s,background .15s,border-color .15s,color .15s;
+}
+button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(26,45,68,.18);border-color:#8A846C}
+button:active{transform:translateY(0) scale(.98)}
+button:focus-visible{outline:3px solid rgba(26,45,68,.4);outline-offset:2px}
+button.primary{
+  background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border-color:transparent;
+  box-shadow:0 4px 14px rgba(210,46,49,.35);padding:12px 22px;
+}
+button.primary:hover{box-shadow:0 8px 22px rgba(210,46,49,.4)}
+button.danger{background:var(--red);color:#fff;border-color:var(--red);box-shadow:none}
+button.danger:hover{background:var(--red2);border-color:var(--red2)}
+.menu-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  text-align:left;margin:8px 0;padding:14px 16px;border-radius:var(--radius);
+}
+.menu-btn::after{content:"→";color:var(--red);font-weight:700;font-size:16px}
+.menu-btn:hover{border-color:var(--red);box-shadow:0 8px 20px rgba(210,46,49,.14)}
+.topbar{
+  position:sticky;top:8px;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-bottom:14px;box-shadow:var(--shadow);
+}
+.topbar .title{font-weight:700;margin-right:auto;font-size:15px}
+.topbar button{padding:8px 12px;font-size:13px}
+.tabs{display:flex;gap:4px;background:#DDD8C2;padding:4px;border-radius:12px;margin-bottom:16px}
+.tabs button{flex:1;background:transparent;border:none;box-shadow:none;padding:10px 6px;border-radius:9px;color:var(--ink);font-weight:700}
+.tabs button:hover:not(.active){background:rgba(255,255,255,.65);transform:none}
+.tabs button.active{background:var(--ink);color:#fff;box-shadow:0 2px 8px rgba(26,45,68,.25)}
+.hero{
+  position:relative;overflow:hidden;color:#fff;border-radius:20px;
+  padding:30px 26px;margin-bottom:18px;box-shadow:var(--shadow);
+  background:linear-gradient(135deg,#1A2D44 0%,#2A4A6A 55%,#36587A 100%);
+}
+.hero svg.house{position:absolute;right:-24px;top:-34px;width:230px;height:230px;opacity:.45;pointer-events:none}
+.hero h1{position:relative}
+.hero p{position:relative;color:#D8D3BE;max-width:56ch;margin:0 0 16px}
+.scroll{
+  width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);margin-bottom:16px;
+}
+.scroll::-webkit-scrollbar{height:8px}
+.scroll::-webkit-scrollbar-thumb{background:#B9B4A0;border-radius:8px}
+table{border-collapse:collapse;width:100%;margin:0}
+th,td{border:1px solid var(--line);padding:9px 8px;text-align:center;font-size:14.5px;font-weight:700}
+th{
+  background:var(--ink);color:#fff;
+  font-weight:800;font-size:13.5px;white-space:nowrap;padding:10px 8px;
+}
+td.left,th.left{text-align:left}
+tbody tr:nth-child(even){background:#F7F4E8}
+tbody tr:hover{background:#EFEBD7}
+.schedule th,.schedule td{padding:7px 6px;font-size:13.5px;word-break:break-word;font-weight:700}
+.schedule td{vertical-align:top}
+.match{
+  background:#fff;border:1px solid var(--line);border-left:5px solid var(--ink);
+  border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;padding:12px;
+  overflow:hidden;transition:box-shadow .15s;
+}
+.match:hover{box-shadow:0 10px 26px rgba(26,45,68,.18)}
+.match-head{
+  display:inline-block;background:#E6E1CC;color:var(--ink);font-weight:800;font-size:12.5px;
+  padding:4px 12px;border-radius:999px;margin-bottom:10px;letter-spacing:.03em;
+}
+.match-table{margin:0;min-width:100%}
+.match-table th,.match-table td{padding:5px 4px;font-size:13px;font-weight:700}
+.match-table input{
+  width:42px;height:34px;text-align:center;font:inherit;font-weight:800;font-size:14px;
+  color:var(--ink);background:#F7F4E8;border:1px solid var(--line);border-radius:8px;padding:3px 2px;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.match-table input:hover{border-color:#8A846C}
+.match-table input:focus{outline:none;border-color:var(--red);background:#fff;box-shadow:0 0 0 3px rgba(210,46,49,.18)}
+.score-cell{font-weight:800;font-size:17px;color:var(--ink)}
+.team-cell{text-align:left;font-size:13.5px;line-height:1.4;white-space:nowrap;font-weight:700}
+.muted{color:var(--muted);font-size:13px}
+.playoff-block{
+  background:#F0ECDD;border:1.5px dashed var(--ink);border-radius:var(--radius);
+  padding:12px 14px;margin-bottom:12px;font-size:13.5px;color:var(--ink);font-weight:600;
+}
+.place-cell{font-weight:800;white-space:nowrap;font-size:15px}
+.place-1{background:linear-gradient(135deg,#F6C445,#DE9C00)!important;color:#4A3200!important}
+.place-2{background:linear-gradient(135deg,#CBD7E2,#A9B9C7)!important;color:#33414D!important}
+.place-3{background:linear-gradient(135deg,#DA9250,#B26F1F)!important;color:#fff!important}
+.dot{
+  display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;
+  vertical-align:middle;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);
+}
+::selection{background:rgba(26,45,68,.22)}
+@media(max-width:600px){
+  .wrap{padding:10px 10px 40px}
+  .hero{padding:22px 18px;border-radius:16px}
+  .hero svg.house{width:150px;height:150px;right:-40px;top:-40px}
+  h1{font-size:21px}h2{font-size:17px}
+  th,td{font-size:13.5px;padding:7px 5px}
+  .match-table input{width:34px;height:30px;font-size:13px}
+  .topbar{top:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const K="curling_v5";
+const C={
+ 4:[["K1","Красный"],["K2","Синий"],["K3","Зеленый"],["K4","Желтый"]],
+ 6:[["K1","Красный"],["K2","Синий"],["K3","Зеленый"],["K4","Желтый"],["K5","Оранжевый"],["K6","Серый"]],
+ 8:[["K1","Красный"],["K2","Синий"],["K3","Зеленый"],["K4","Желтый"],["K5","Оранжевый"],["K6","Коричневый"],["K7","Серый"],["K8","Фиолетовый"]],
+ 10:[["K1","Красный"],["K2","Синий"],["K3","Зеленый"],["K4","Желтый"],["K5","Серый"],["K6","Фиолетовый"],["K7","Оранжевый"],["K8","Коричневый"],["K9","Розовый"],["K10","Голубой"]],
+ 12:[["K1","Красный"],["K2","Синий"],["K3","Зеленый"],["K4","Желтый"],["K5","Серый"],["K6","Фиолетовый"],["K7","Оранжевый"],["K8","Коричневый"],["K9","Розовый"],["K10","Голубой"],["K11","Белый"],["K12","Бежевый"]]
+};
+const HX={"Красный":"#D22E31","Синий":"#1A2D44","Зеленый":"#2E8B57","Желтый":"#D9A400","Оранжевый":"#E07B00","Коричневый":"#8B5A2B","Серый":"#7A8794","Фиолетовый":"#7C4DA0","Розовый":"#D96FA0","Голубой":"#5AB3D6","Белый":"#EEEAD7","Бежевый":"#C8B08A"};
+const T=l=>l.map(([id,n])=>({id,name:n,color:n}));
+const E=n=>Array.from({length:n},()=>({a:"",b:""}));
+const M=(t,l,a,b,n)=>({id:`t${t}_${l}_${a}_${b}`,tour:t,lane:l,teamA:a,teamB:b,ends:E(n)});
+const SC=(ms,ts,ls)=>Array.from({length:ts},(_,i)=>{const r={tour:i+1,lanes:{}};ls.forEach(l=>r.lanes[l]=[]);ms.filter(m=>m.tour===i+1).forEach(m=>{(r.lanes[m.lane]=r.lanes[m.lane]||[]).push([m.teamA,m.teamB])});return r});
+
+const F={
+ "4_nocolors":()=>({title:"4 команды (без цветов, 3 тура)",teams:[...Array(4)].map((_,i)=>({id:"K"+(i+1),name:"К"+(i+1),color:"К"+(i+1)})),matches:[M(1,"A","K1","K2",6),M(1,"B","K3","K4",6),M(2,"A","K2","K4",6),M(2,"B","K1","K3",6),M(3,"A","K1","K4",6),M(3,"B","K2","K3",6)],tours:3,lanes:["A","B"]}),
+ "4_colors":()=>({title:"4 команды с цветами (3 тура)",teams:T(C[4]),matches:[M(1,"A","K1","K2",6),M(1,"B","K3","K4",6),M(2,"A","K2","K4",6),M(2,"B","K1","K3",6),M(3,"A","K1","K4",6),M(3,"B","K2","K3",6)],tours:3,lanes:["A","B"]}),
+ "6":()=>({title:"6 команд (без цветов, 3 тура, 3 дорожки)",teams:[...Array(6)].map((_,i)=>({id:"K"+(i+1),name:"К"+(i+1),color:"К"+(i+1)})),matches:[M(1,"A","K1","K2",6),M(1,"B","K3","K4",6),M(1,"C","K5","K6",6),M(2,"A","K5","K4",6),M(2,"B","K1","K6",6),M(2,"C","K3","K2",6),M(3,"A","K3","K6",6),M(3,"B","K5","K2",6),M(3,"C","K1","K4",6)],tours:3,lanes:["A","B","C"]}),
+ "6_colors":()=>({title:"6 команд с цветами (3 тура, 3 дорожки)",teams:T(C[6]),matches:[M(1,"A","K1","K2",6),M(1,"B","K3","K4",6),M(1,"C","K5","K6",6),M(2,"A","K5","K4",6),M(2,"B","K1","K6",6),M(2,"C","K3","K2",6),M(3,"A","K3","K6",6),M(3,"B","K5","K2",6),M(3,"C","K1","K4",6)],tours:3,lanes:["A","B","C"]}),
+ "8_4":()=>({title:"8 команд, 4 игры (4 тура, 4 дорожки)",teams:T(C[8]),matches:[M(1,"A","K1","K2",3),M(1,"B","K3","K4",3),M(1,"C","K5","K6",3),M(1,"D","K7","K8",3),M(2,"A","K3","K6",3),M(2,"B","K1","K8",3),M(2,"C","K2","K7",3),M(2,"D","K5","K4",3),M(3,"A","K5","K8",3),M(3,"B","K6","K7",3),M(3,"C","K1","K4",3),M(3,"D","K2","K3",3),M(4,"A","K2","K4",3),M(4,"B","K1","K3",3),M(4,"C","K5","K7",3),M(4,"D","K6","K8",3)],tours:4,lanes:["A","B","C","D"]}),
+ "8_colors":()=>({title:"8 команд с цветами (3 тура, 4 дорожки)",teams:T(C[8]),matches:[M(1,"A","K1","K2",6),M(1,"B","K3","K4",6),M(1,"C","K5","K6",6),M(1,"D","K7","K8",6),M(2,"A","K3","K6",6),M(2,"B","K1","K8",6),M(2,"C","K2","K7",6),M(2,"D","K5","K4",6),M(3,"A","K5","K8",6),M(3,"B","K6","K7",6),M(3,"C","K1","K4",6),M(3,"D","K2","K3",6)],tours:3,lanes:["A","B","C","D"]}),
+ "8_groups":()=>({title:"8 команд, 2 группы + плей-офф",teams:[{id:"A1",name:"Красный",color:"Красный"},{id:"A2",name:"Синий",color:"Синий"},{id:"A3",name:"Зеленый",color:"Зеленый"},{id:"A4",name:"Желтый",color:"Желтый"},{id:"B1",name:"Фиолетовый",color:"Фиолетовый"},{id:"B2",name:"Оранжевый",color:"Оранжевый"},{id:"B3",name:"Коричневый",color:"Коричневый"},{id:"B4",name:"Серый",color:"Серый"}],matches:[M(1,"A","A1","A2",6),M(1,"B","A3","A4",6),M(1,"C","B1","B2",6),M(1,"D","B3","B4",6),M(2,"A","B2","B4",6),M(2,"B","B1","B3",6),M(2,"C","A2","A4",6),M(2,"D","A1","A3",6),M(3,"A","A1","A4",6),M(3,"B","A2","A3",6),M(3,"C","B1","B4",6),M(3,"D","B2","B3",6)],tours:3,lanes:["A","B","C","D"],playoff:!0,groups:{A:["A1","A2","A3","A4"],B:["B1","B2","B3","B4"]}}),
+ "10_colors":()=>({title:"10 команд с цветами (4 тура, 5 дорожек)",teams:T(C[10]),matches:[M(1,"A","K1","K2",6),M(1,"B","K3","K4",6),M(1,"C","K5","K6",6),M(1,"D","K7","K8",6),M(1,"E","K9","K10",6),M(2,"A","K9","K4",6),M(2,"B","K1","K6",6),M(2,"C","K3","K8",6),M(2,"D","K5","K10",6),M(2,"E","K7","K2",6),M(3,"A","K7","K6",6),M(3,"B","K9","K8",6),M(3,"C","K1","K10",6),M(3,"D","K3","K2",6),M(3,"E","K5","K4",6),M(4,"A","K5","K8",6),M(4,"B","K7","K10",6),M(4,"C","K9","K2",6),M(4,"D","K1","K4",6),M(4,"E","K3","K6",6)],tours:4,lanes:["A","B","C","D","E"]}),
+ "12":()=>({title:"12 команд (4 тура, 6 дорожек)",teams:T(C[12]),matches:[M(1,"A","K1","K2",4),M(1,"B","K3","K4",4),M(1,"C","K5","K6",4),M(1,"D","K7","K8",4),M(1,"E","K9","K10",4),M(1,"F","K11","K12",4),M(2,"A","K11","K4",4),M(2,"B","K1","K6",4),M(2,"C","K3","K8",4),M(2,"D","K5","K10",4),M(2,"E","K7","K12",4),M(2,"F","K9","K2",4),M(3,"A","K9","K6",4),M(3,"B","K11","K8",4),M(3,"C","K1","K10",4),M(3,"D","K3","K12",4),M(3,"E","K5","K2",4),M(3,"F","K7","K4",4),M(4,"A","K7","K10",4),M(4,"B","K9","K12",4),M(4,"C","K11","K2",4),M(4,"D","K1","K4",4),M(4,"E","K3","K6",4),M(4,"F","K5","K8",4)],tours:4,lanes:["A","B","C","D","E","F"]})
+};
+
+let S=JSON.parse(localStorage.getItem(K)||"null")||{screen:"home",tab:"schedule",tournament:null,formatKey:null};
+const save=()=>localStorage.setItem(K,JSON.stringify(S));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const app=document.getElementById("app");
+const dot=(t,id)=>{const x=t&&t.teams.find(y=>y.id===id);if(!x)return"";const c=HX[x.color];return c?`<span class="dot" style="background:${c}"></span>`:""};
+
+const init=k=>{const t=F[k]();t.schedule=SC(t.matches,t.tours,t.lanes);t.playoff=null;return t};
+const tot=m=>{let a=0,b=0;(m.ends||[]).forEach(e=>{const x=+e.a||0,y=+e.b||0;a+=x;b+=y});return{a,b}};
+const ew=m=>{let a=0,b=0;(m.ends||[]).forEach(e=>{const x=+e.a||0,y=+e.b||0;if(x>0&&!y)a++;else if(y>0&&!x)b++});return{a,b}};
+const label=(t,id)=>{const x=t.teams.find(y=>y.id===id);return x?x.id+" "+x.name:id};
+
+function standings(t,filter){
+  const st={};
+  t.teams.filter(x=>!filter||filter.includes(x.id)).forEach(x=>st[x.id]={id:x.id,name:x.name,w:0,d:0,l:0,p:0,st:0,e:0,pl:0,plc:0});
+  t.matches.forEach(m=>{
+    if(!st[m.teamA]||!st[m.teamB])return;
+    if(!(m.ends||[]).some(e=>e.a!==""||e.b!==""))return;
+    const{a,b}=tot(m),x=st[m.teamA],y=st[m.teamB],w=ew(m);
+    x.pl++;y.pl++;x.st+=a;y.st+=b;x.e+=w.a;y.e+=w.b;
+    if(a>b){x.w++;x.p+=2;y.l++}else if(b>a){y.w++;y.p+=2;x.l++}else{x.d++;y.d++;x.p++;y.p++}
+  });
+  return Object.values(st).sort((x,y)=>y.p-x.p||y.st-x.st||y.e-x.e||x.name.localeCompare(y.name)).map((s,i)=>(s.plc=i+1,s));
+}
+
+const render=()=>{
+  if(S.screen==="home")return home();
+  if(S.screen==="formats")return formats();
+  tournament();
+};
+
+function home(){
+  app.innerHTML=`
+  <div class="hero">
+    <svg class="house" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" fill="#36587A"/>
+      <circle cx="100" cy="100" r="70" fill="#EEEAD7"/>
+      <circle cx="100" cy="100" r="48" fill="#D22E31"/>
+      <circle cx="100" cy="100" r="24" fill="#FFFFFF"/>
+    </svg>
+    <h1>Ленинградский Кёрлинг Клуб</h1>
+    <p>Выберите формат, вводите очки по эндам — таблица обновится автоматически.</p>
+    <button class="primary" id="s">Начать турнир</button>
+    ${S.tournament?`<p style="margin:14px 0 0"><button id="c">Продолжить: ${esc(S.tournament.title)}</button></p>`:""}
+  </div>`;
+  s.onclick=()=>{S.screen="formats";save();render()};
+  const c=document.getElementById("c");
+  if(c)c.onclick=()=>{S.screen="tournament";S.tab="schedule";save();render()};
+}
+
+function formats(){
+  const items=[
+    ["4_nocolors","4 команды (без цветов, 3 тура)"],
+    ["4_colors","4 команды с цветами (3 тура)"],
+    ["6","6 команд (без цветов, 3 тура, 3 дорожки)"],
+    ["6_colors","6 команд с цветами (3 тура, 3 дорожки)"],
+    ["8_4","8 команд, 4 игры (4 тура, 4 дорожки)"],
+    ["8_colors","8 команд с цветами (3 тура, 4 дорожки)"],
+    ["8_groups","8 команд, 2 группы + плей-офф"],
+    ["10_colors","10 команд с цветами (4 тура, 5 дорожек)"],
+    ["12","12 команд (4 тура, 6 дорожек)"]
+  ];
+  app.innerHTML=`<div class="topbar"><button id="b">← Назад</button><div class="title">Выберите формат</div></div><div id="l"></div>`;
+  b.onclick=()=>{S.screen="home";save();render()};
+  items.forEach(([k,t])=>{
+    const x=document.createElement("button");
+    x.className="menu-btn";x.textContent=t;
+    x.onclick=()=>{S.tournament=init(k);S.formatKey=k;S.screen="tournament";S.tab="schedule";save();render()};
+    l.appendChild(x);
+  });
+}
+
+function tournament(){
+  const t=S.tournament;
+  app.innerHTML=`<div class="topbar">
+    <button id="h">← На главную</button>
+    <button class="danger" id="r">Сбросить</button>
+    <div class="title">${esc(t.title)}</div></div>
+    <div class="tabs">
+      <button data-tab="schedule" class="${S.tab==="schedule"?"active":""}">Расписание</button>
+      <button data-tab="matches" class="${S.tab==="matches"?"active":""}">Матчи</button>
+      <button data-tab="table" class="${S.tab==="table"?"active":""}">Таблица</button>
+    </div><div id="c"></div>`;
+  h.onclick=()=>{S.screen="home";save();render()};
+  r.onclick=()=>{if(confirm("Сбросить все результаты?")){S.tournament=init(S.formatKey);save();render()}};
+  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;save();render()});
+  c.innerHTML=S.tab==="schedule"?schedule(t):S.tab==="matches"?matches(t):table(t);
+  bind();
+}
+
+function schedule(t){
+  let h=`<h2>Расписание соревнований</h2><div class="scroll"><table class="schedule"><thead><tr><th>Тур</th>`;
+  t.lanes.forEach(l=>h+=`<th>Дорожка ${l}</th>`);
+  h+=`</tr></thead><tbody>`;
+  t.schedule.forEach(r=>{
+    h+=`<tr><td>${r.tour} тур</td>`;
+    t.lanes.forEach(l=>{
+      const p=r.lanes[l]||[];
+      h+=`<td>${p.length?p.map(([a,b])=>`${dot(t,a)}${esc(label(t,a))}<br>${dot(t,b)}${esc(label(t,b))}`).join("<br>"):"—"}</td>`;
+    });
+    h+=`</tr>`;
+  });
+  h+=`</tbody></table></div>`;
+  if(t.playoff)h+=`<div class="playoff-block"><b>Плей-офф:</b> 1A–2B и 1B–2A (1–4 места), 3A–4B и 3B–4A (5–8 места).</div>`;
+  return h;
+}
+
+function matches(t){
+  let h="";
+  for(let i=1;i<=t.tours;i++){
+    const l=t.matches.filter(m=>m.tour===i);
+    if(!l.length)continue;
+    h+=`<h2>Результаты ${i} тура соревнований</h2>`;
+    l.forEach(m=>h+=block(t,m));
+  }
+  if(t.playoff)h+=playoff(t);
+  return h;
+}
+
+function block(t,m){
+  const n=m.ends.length,q=tot(m);
+  let h=`<div class="match"><div class="match-head">Дорожка ${m.lane} — ${m.tour} тур</div><div class="scroll"><table class="match-table"><thead><tr><th class="left">Команда</th>`;
+  for(let i=1;i<=n;i++)h+=`<th>${i}</th>`;
+  h+=`<th>Счёт</th></tr></thead><tbody>`;
+  [["a",m.teamA],["b",m.teamB]].forEach(([s,id])=>{
+    h+=`<tr><td class="left team-cell">${dot(t,id)}${esc(label(t,id))}</td>`;
+    for(let i=0;i<n;i++)h+=`<td><input type="number" min="0" max="10" inputmode="numeric" data-match="${m.id}" data-end="${i}" data-side="${s}" value="${m.ends[i][s]}"></td>`;
+    h+=`<td class="score-cell" data-score="${m.id}_${s}">${s==="a"?q.a:q.b}</td></tr>`;
+  });
+  return h+`</tbody></table></div></div>`;
+}
+
+function playoff(t){
+  const gA=standings(t,t.groups.A),gB=standings(t,t.groups.B);
+  if(!gA.every(s=>s.pl>0)||!gB.every(s=>s.pl>0))return `<h2>Плей-офф</h2><p class="muted">Заполните все матчи группового этапа.</p>`;
+  if(!t.playoff){
+    t.playoff={semi:[
+      {id:"sf1",label:"1A — 2B",teamA:gA[0].id,teamB:gB[1].id,ends:E(6)},
+      {id:"sf2",label:"1B — 2A",teamA:gB[0].id,teamB:gA[1].id,ends:E(6)},
+      {id:"sf3",label:"3A — 4B",teamA:gA[2].id,teamB:gB[3].id,ends:E(6)},
+      {id:"sf4",label:"3B — 4A",teamA:gB[2].id,teamB:gA[3].id,ends:E(6)}
+    ],final:null};save();
+  }
+  let h=`<h2>Плей-офф</h2><h3>Полуфиналы</h3>`;
+  t.playoff.semi.forEach(m=>h+=block(t,m));
+  const done=m=>(m.ends||[]).some(e=>e.a!==""||e.b!=="");
+  if(t.playoff.semi.every(done)){
+    if(!t.playoff.final){
+      const w=m=>{const{a,b}=tot(m);return a>=b?m.teamA:m.teamB},l=m=>{const{a,b}=tot(m);return a>b?m.teamB:m.teamA};
+      t.playoff.final=[
+        {id:"f1",label:"Финал",teamA:w(t.playoff.semi[0]),teamB:w(t.playoff.semi[1]),ends:E(6)},
+        {id:"f2",label:"За 3 место",teamA:l(t.playoff.semi[0]),teamB:l(t.playoff.semi[1]),ends:E(6)},
+        {id:"f3",label:"За 5 место",teamA:w(t.playoff.semi[2]),teamB:w(t.playoff.semi[3]),ends:E(6)},
+        {id:"f4",label:"За 7 место",teamA:l(t.playoff.semi[2]),teamB:l(t.playoff.semi[3]),ends:E(6)}
+      ];save();
+    }
+    h+=`<h3>Финальные игры</h3>`;
+    t.playoff.final.forEach(m=>h+=block(t,m));
+  }
+  return h;
+}
+
+function table(t){
+  if(t.playoff){
+    let h=`<h2>Группа A</h2>`+stTab(t,standings(t,t.groups.A))+`<h2>Группа B</h2>`+stTab(t,standings(t,t.groups.B));
+    if(t.playoff&&t.playoff.final)h+=`<h2>Плей-офф</h2><div class="scroll"><table><thead><tr><th class="left">Матч</th><th>Счёт</th></tr></thead><tbody>`+
+      t.playoff.final.map(m=>{const{a,b}=tot(m);return `<tr><td class="left">${esc(m.label)}</td><td>${esc(label(t,m.teamA))} ${a} — ${b} ${esc(label(t,m.teamB))}</td></tr>`}).join("")+`</tbody></table></div>`;
+    return h;
+  }
+  return `<h2>Сводная таблица результатов</h2>`+stTab(t,standings(t));
+}
+
+function stTab(t,arr){
+  let h=`<div class="scroll"><table><thead><tr><th>№</th><th class="left">Команда</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>Очки</th><th>Камни</th><th>Энды</th><th>Место</th></tr></thead><tbody>`;
+  arr.forEach(s=>{
+    const cls=s.plc<=3?`place-${s.plc}`:"";
+    const med=s.plc===1?"🥇":s.plc===2?"🥈":s.plc===3?"🥉":"";
+    h+=`<tr><td>${s.id}</td><td class="left">${dot(t,s.id)}${esc(s.name)}</td><td>${s.pl}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td><td>${s.p}</td><td>${s.st}</td><td>${s.e}</td><td class="place-cell ${cls}">${med}${s.plc}</td></tr>`;
+  });
+  return h+`</tbody></table></div>`;
+}
+
+function bind(){
+  document.querySelectorAll("input[data-match]").forEach(inp=>{
+    inp.oninput=()=>{
+      const t=S.tournament,mid=inp.dataset.match,ei=+inp.dataset.end,s=inp.dataset.side;
+      let m=t.matches.find(x=>x.id===mid);
+      if(!m&&t.playoff)m=t.playoff.semi.find(x=>x.id===mid)||(t.playoff.final&&t.playoff.final.find(x=>x.id===mid));
+      if(!m)return;
+      m.ends[ei][s]=inp.value;
+      const q=tot(m),A=document.querySelector(`[data-score="${mid}_a"]`),B=document.querySelector(`[data-score="${mid}_b"]`);
+      if(A)A.textContent=q.a;if(B)B.textContent=q.b;
+      save();
+      if(t.playoff&&mid.startsWith("sf"))render();
+    };
+  });
+}
+
+render();
+</script>
+</body>
+</html>
